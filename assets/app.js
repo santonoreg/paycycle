@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Μεταφράσεις/μορφές που δίνει ο server (βλ. includes/footer.php)
   var I18N = window.I18N || { freq: {}, js: {}, dateFormat: 'd/m/Y', locale: 'el-GR' };
   var FREQ_LABELS = I18N.freq;
+  var TODAY = I18N.today || '';
 
   function tpl(str, params) {
     return String(str).replace(/\{(\w+)\}/g, function (m, k) { return params[k] !== undefined ? params[k] : m; });
@@ -349,7 +350,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 '<span class="text-muted">' + fmtDate(p.payment_date) + '</span>' +
                 '<span class="awaiting-badge"><i class="bi bi-calendar-check"></i> ' + escapeHtml(I18N.js.early_label) + '</span>' +
                 '<input type="number" step="0.01" min="0" name="amount" value="' + Number(p.amount).toFixed(2) + '" required class="form-control form-control-sm num" style="width:100px">' +
-                '<input type="date" name="paid_on" value="' + escapeHtml(p.paid_on) + '" min="' + escapeHtml(p.min_date) + '" required class="form-control form-control-sm" style="width:140px" title="' + escapeHtml(I18N.js.early_paid_on) + '">' +
+                '<input type="date" name="paid_on" value="' + escapeHtml(p.paid_on) + '" max="' + escapeHtml(TODAY) + '" required class="form-control form-control-sm" style="width:140px" title="' + escapeHtml(I18N.js.early_paid_on) + '">' +
                 '<span class="ms-auto d-flex gap-1">' +
                 '<button type="submit" class="btn btn-sm btn-outline-primary py-0 px-2" title="' + escapeHtml(I18N.js.prepay_save) + '"><i class="bi bi-check-lg"></i></button>' +
                 '<button type="submit" formaction="actions/delete_early_payment.php" formnovalidate class="btn btn-sm btn-outline-danger py-0 px-2" title="' + escapeHtml(I18N.js.early_cancel) + '" onclick="return confirm(' + escapeHtml(JSON.stringify(I18N.js.early_cancel_confirm)) + ');"><i class="bi bi-trash"></i></button></span>' +

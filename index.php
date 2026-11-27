@@ -304,7 +304,7 @@ if ($expiring): ?>
         $paymentsJson = htmlspecialchars(json_encode(array_merge(array_map(fn($p) => [
             'amount' => (float) $p['amount'], 'payment_date' => $p['payment_date'], 'is_estimate' => (int) $p['is_estimate'],
             // πληρώθηκε νωρίτερα: διορθώνεται/ακυρώνεται όσο η ημερομηνία της δόσης δεν έχει φτάσει
-            'pay_id' => (int) $p['id'], 'paid_on' => $p['paid_on'] ?? null, 'early_open' => !empty($p['paid_on']) && $p['payment_date'] > $today, 'min_date' => $sub['start_date'],
+            'pay_id' => (int) $p['id'], 'paid_on' => $p['paid_on'] ?? null, 'early_open' => !empty($p['paid_on']) && $p['payment_date'] > $today,
         ], $d['payments']), array_map(fn($pp) => [
             // εξόφληση: μία γραμμή για όλες τις δόσεις που εξοφλήθηκαν νωρίτερα
             'amount' => (float) $pp['amount'], 'payment_date' => $pp['paid_on'], 'is_estimate' => 0, 'prepaid' => (int) $pp['installments'],

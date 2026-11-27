@@ -34,7 +34,7 @@ $paidOn = $_POST['paid_on'] ?? '';
 
 $errors = [];
 if (!is_numeric($amountRaw) || (float) $amountRaw < 0) $errors[] = t('err.invalid_amount');
-if (!DateTime::createFromFormat('Y-m-d', $paidOn) || $paidOn < $row['start_date'] || $paidOn > $today) $errors[] = t('err.prepay_date');
+if (!DateTime::createFromFormat('Y-m-d', $paidOn) || $paidOn > $today) $errors[] = t('err.early_date');
 if ($errors) {
     flash('danger', implode(' ', $errors));
     header('Location: ../' . backPage());

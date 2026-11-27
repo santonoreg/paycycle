@@ -426,4 +426,5 @@ return [
     'msg.payment_deleted' => 'Die Rate vom {date} von „{name}“ wurde gelöscht.',
     'err.payment_not_found' => 'Die Rate wurde nicht gefunden.',
     'activity.payment_deleted' => 'Rate vom {date} gelöscht ({amount})',
+    'err.early_date' => 'Das Zahlungsdatum darf nicht nach heute liegen.',
 ];

@@ -437,4 +437,5 @@ return [
     'msg.payment_deleted' => 'Η δόση {date} της «{name}» διαγράφηκε.',
     'err.payment_not_found' => 'Η δόση δεν βρέθηκε.',
     'activity.payment_deleted' => 'Διαγραφή δόσης {date} ({amount})',
+    'err.early_date' => 'Η ημερομηνία πληρωμής δεν μπορεί να είναι μετά από σήμερα.',
 ];

@@ -59,7 +59,8 @@ if (!in_array($sub['status'], ['active', 'trial'], true) || $slot === null || $s
 
 $errors = [];
 if (!is_numeric($amountRaw) || (float) $amountRaw < 0) $errors[] = t('err.invalid_amount');
-if (!DateTime::createFromFormat('Y-m-d', $paidOn) || $paidOn < $sub['start_date'] || $paidOn > $today) $errors[] = t('err.prepay_date');
+// Η δόση μπορεί να πληρωθεί πριν καν ξεκινήσει η εγγραφή (π.χ. πρώτη δόση με μελλοντική έναρξη): αρκεί να μην είναι μελλοντική.
+if (!DateTime::createFromFormat('Y-m-d', $paidOn) || $paidOn > $today) $errors[] = t('err.early_date');
 if ($errors) {
     flash('danger', implode(' ', $errors));
     header('Location: ../' . backPage());

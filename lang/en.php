@@ -437,4 +437,5 @@ return [
     'msg.payment_deleted' => 'The {date} installment of "{name}" was deleted.',
     'err.payment_not_found' => 'The installment was not found.',
     'activity.payment_deleted' => 'Deleted the {date} installment ({amount})',
+    'err.early_date' => 'The payment date cannot be later than today.',
 ];
